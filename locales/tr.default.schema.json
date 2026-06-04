@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "colors": {
+      "name": "Renkler",
+      "primary": "Ana renk",
+      "secondary": "İkincil renk",
+      "accent": "Vurgu rengi",
+      "background": "Arka plan",
+      "text": "Metin rengi"
+    },
+    "typography": {
+      "name": "Tipografi",
+      "heading_font": "Başlık yazı tipi",
+      "heading_scale": "Başlık ölçeği",
+      "body_font": "Gövde yazı tipi",
+      "body_scale": "Gövde ölçeği"
+    },
+    "layout": {
+      "name": "Düzen",
+      "page_width": "Sayfa genişliği"
+    },
+    "brand": {
+      "name": "Marka",
+      "logo": "Logo",
+      "logo_width": "Logo genişliği",
+      "favicon": "Favicon",
+      "favicon_info": "32 x 32 px boyutunda ölçeklenir"
+    },
+    "social": {
+      "name": "Sosyal medya"
+    },
+    "cart": {
+      "name": "Sepet & ürün",
+      "show_vendor": "Marka adını göster"
+    }
+  }
+}

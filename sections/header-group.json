@@ -1,0 +1,14 @@
+{
+  "type": "header",
+  "name": "Başlık grubu",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "show_announcement": true,
+        "announcement_text": "Tüm Türkiye'ye glutensiz kargo 🌾🚫"
+      }
+    }
+  },
+  "order": ["header"]
+}

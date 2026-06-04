@@ -1,0 +1,16 @@
+<section class="section" style="text-align:center; padding:8rem 0;">
+  <div class="page-width">
+    <div style="font-size:8rem; line-height:1;">🌾</div>
+    <h1>{{ 'general.404.title' | t }}</h1>
+    <p>{{ 'general.404.subtext' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn">{{ 'general.404.link' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [],
+  "enabled_on": { "templates": ["404"] }
+}
+{% endschema %}

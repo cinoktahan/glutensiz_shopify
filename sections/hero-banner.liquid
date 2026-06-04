@@ -1,0 +1,40 @@
+<section class="hero">
+  {%- if section.settings.image != blank -%}
+    <img class="hero__bg" src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="eager">
+    <div class="hero__overlay"></div>
+  {%- else -%}
+    <div class="hero__placeholder"></div>
+  {%- endif -%}
+
+  <div class="page-width">
+    <div class="hero__content">
+      {%- if section.settings.subtitle != blank -%}
+        <span class="section-header__subtitle" style="color:#fff;">{{ section.settings.subtitle }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h1>{{ section.settings.title }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="btn btn--accent">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kahraman görseli",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Arka plan görseli" },
+    { "type": "text", "id": "subtitle", "label": "Üst başlık", "default": "100% GLUTENSİZ" },
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Glutensiz lezzetin yeni adresi" },
+    { "type": "textarea", "id": "text", "label": "Metin", "default": "Sertifikalı, sağlıklı ve nefis ürünlerle tanışın. Çölyak ve gluten hassasiyeti olanlar için özenle seçildi." },
+    { "type": "text", "id": "button_label", "label": "Buton metni", "default": "Alışverişe başla" },
+    { "type": "url", "id": "button_link", "label": "Buton bağlantısı" }
+  ],
+  "presets": [{ "name": "Kahraman görseli" }]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+<section class="section">
+  <div class="page-width">
+    <h1>{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="cart__empty">
+        <p style="font-size:1.8rem;">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <table class="cart__table">
+          <thead>
+            <tr>
+              <th colspan="2">{{ 'cart.general.product' | t }}</th>
+              <th>{{ 'cart.general.price' | t }}</th>
+              <th>{{ 'cart.general.quantity' | t }}</th>
+              <th>{{ 'cart.general.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td class="cart__item-media">
+                  {%- if item.image -%}
+                    <a href="{{ item.url }}"><img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" loading="lazy"></a>
+                  {%- endif -%}
+                </td>
+                <td>
+                  <a href="{{ item.url }}" style="font-weight:600;">{{ item.product.title }}</a>
+                  {%- unless item.variant.title contains 'Default' -%}
+                    <div style="font-size:1.3rem; opacity:0.7;">{{ item.variant.title }}</div>
+                  {%- endunless -%}
+                </td>
+                <td>{{ item.original_price | money }}</td>
+                <td>
+                  <div data-quantity style="display:flex; align-items:center; gap:0.3rem; max-width:13rem;">
+                    <button type="button" class="btn btn--secondary" data-quantity-button="decrease" style="padding:0.8rem 1.1rem;">&minus;</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.general.quantity' | t }}" style="text-align:center;">
+                    <button type="button" class="btn btn--secondary" data-quantity-button="increase" style="padding:0.8rem 1.1rem;">&plus;</button>
+                  </div>
+                  <a href="{{ item.url_to_remove }}" style="font-size:1.3rem; color:var(--color-primary);">{{ 'cart.general.remove' | t }}</a>
+                </td>
+                <td style="font-weight:600;">{{ item.original_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="cart__footer">
+          <div class="cart__subtotal">
+            {{ 'cart.general.subtotal' | t }}: {{ cart.total_price | money }}
+          </div>
+          <p style="font-size:1.3rem; opacity:0.7; margin:0;">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+          <div style="display:flex; gap:1rem;">
+            <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.general.update' | t }}</button>
+            <button type="submit" name="checkout" class="btn">{{ 'cart.general.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sepet",
+  "settings": [],
+  "enabled_on": { "templates": ["cart"] }
+}
+{% endschema %}

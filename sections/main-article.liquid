@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="page-width">
+    <article class="article__content">
+      <a href="{{ blog.url }}" style="color:var(--color-primary); font-weight:600;">&larr; {{ 'blogs.article.back_to_blog' | t }}</a>
+      <h1 style="margin-top:1.5rem;">{{ article.title }}</h1>
+      <div class="article-card__meta" style="margin-bottom:2.5rem;">
+        {{ article.published_at | date: '%d %B %Y' }}
+        {%- if article.author != blank %} · {{ 'blogs.article.by_author' | t: author: article.author }}{% endif -%}
+      </div>
+
+      {%- if article.image -%}
+        <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" style="border-radius:1.2rem; margin-bottom:2.5rem;" loading="eager">
+      {%- endif -%}
+
+      <div class="rte">{{ article.content }}</div>
+
+      {%- if blog.comments_enabled? -%}
+        <div style="margin-top:3.5rem;">
+          <h3>{{ 'blogs.article.comments' | t: count: article.comments_count }}</h3>
+          {%- for comment in article.comments -%}
+            <div style="border-top:1px solid var(--color-border); padding:1.6rem 0;">
+              <strong>{{ comment.author }}</strong>
+              <p>{{ comment.content }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Makale",
+  "settings": [],
+  "enabled_on": { "templates": ["article"] }
+}
+{% endschema %}

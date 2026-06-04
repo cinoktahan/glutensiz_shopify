@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money, shop: shop.name }}</title>
+    {{ content_for_header }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+        --color-accent: {{ settings.color_accent }};
+        --color-background: {{ settings.color_background }};
+        --color-text: {{ settings.color_text }};
+        --font-heading-family: sans-serif; --font-heading-weight: 700;
+        --font-body-family: sans-serif; --font-body-weight: 400;
+        --font-body-scale: 1; --font-heading-scale: 1;
+        --page-width: 600px;
+      }
+    </style>
+  </head>
+  <body class="template-gift-card">
+    <section class="section">
+      <div class="page-width" style="max-width:48rem; text-align:center;">
+        <div style="font-size:5rem;">🎁</div>
+        <h1>{{ shop.name }}</h1>
+        <p>Glutensiz hediye kartınız</p>
+        <div style="font-size:4rem; font-weight:700; color:var(--color-primary); margin:2rem 0;">
+          {{ gift_card.balance | money }}
+        </div>
+        {{ gift_card | img_tag }}
+        <div style="font-size:2rem; letter-spacing:0.2em; margin:2rem 0; padding:1.2rem; border:2px dashed var(--color-border); border-radius:0.8rem;">
+          {{ gift_card.code | format_code }}
+        </div>
+        <a href="{{ shop.url }}" class="btn">Alışverişe başla</a>
+      </div>
+    </section>
+  </body>
+</html>

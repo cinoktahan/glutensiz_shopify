@@ -1,0 +1,95 @@
+<section class="section">
+  <div class="page-width">
+    <div class="product">
+      <div class="product__media">
+        {%- if product.featured_image -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 1200 }}"
+            alt="{{ product.featured_image.alt | escape | default: product.title | escape }}"
+            width="{{ product.featured_image.width }}"
+            height="{{ product.featured_image.height }}"
+            loading="eager">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-grid" style="--grid-cols: 4; margin-top:1.5rem; gap:1rem;">
+            {%- for image in product.images limit: 8 -%}
+              <img src="{{ image | image_url: width: 300 }}" alt="{{ image.alt | escape }}" loading="lazy" style="border-radius:0.6rem;">
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        <span class="product__meta">🌾🚫 100% Glutensiz</span>
+        {%- if settings.show_vendor and product.vendor != blank -%}
+          <div class="product-card__vendor">{{ product.vendor }}</div>
+        {%- endif -%}
+
+        <h1>{{ product.title }}</h1>
+
+        <div class="product__price">
+          {% render 'price', product: product, use_variant: true %}
+        </div>
+
+        {%- form 'product', product, class: 'product__form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div>
+                <label for="Option-{{ option.position }}" style="display:block; font-weight:600; margin-bottom:0.6rem;">{{ option.name }}</label>
+                <select id="Option-{{ option.position }}" name="options[{{ option.name | escape }}]" data-product-option>
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div data-quantity class="product__quantity">
+            <label for="Quantity" style="display:block; font-weight:600; margin-bottom:0.6rem;">{{ 'products.product.quantity' | t }}</label>
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              <button type="button" class="btn btn--secondary" data-quantity-button="decrease" aria-label="-" style="padding:1rem 1.4rem;">&minus;</button>
+              <input id="Quantity" type="number" name="quantity" value="1" min="1" style="text-align:center;">
+              <button type="button" class="btn btn--secondary" data-quantity-button="increase" aria-label="+" style="padding:1rem 1.4rem;">&plus;</button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            name="add"
+            class="btn btn--full"
+            {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+
+          {{ form | payment_button }}
+        {%- endform -%}
+
+        {%- if product.description != blank -%}
+          <div class="product__description rte">
+            <h3>{{ 'products.product.description' | t }}</h3>
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ürün bilgisi",
+  "settings": [],
+  "blocks": [],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

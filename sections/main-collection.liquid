@@ -1,0 +1,53 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header" style="margin-bottom:2.5rem;">
+      <h1>{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="collection-toolbar">
+      <span class="product-card__vendor">
+        {{ 'products.facets.product_count' | t: count: collection.products_count, total: collection.all_products_count }}
+      </span>
+
+      {%- if section.settings.show_sorting -%}
+        <form method="get" class="collection-sort">
+          <label class="visually-hidden" for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+          <select id="SortBy" name="sort_by" data-auto-submit>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="product-grid" style="--grid-cols: {{ section.settings.columns }};">
+          {%- for product in collection.products -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <p class="text-center">Bu koleksiyonda henüz ürün yok.</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Koleksiyon ürünleri",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 36, "step": 4, "label": "Sayfa başına ürün", "default": 12 },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Sütun sayısı", "default": 4 },
+    { "type": "checkbox", "id": "show_sorting", "label": "Sıralamayı göster", "default": true }
+  ],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

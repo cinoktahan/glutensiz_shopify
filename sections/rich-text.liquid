@@ -1,0 +1,33 @@
+<section class="section" style="background-color: {{ section.settings.background }};">
+  <div class="page-width">
+    <div class="rich-text">
+      {%- if section.settings.subtitle != blank -%}
+        <span class="section-header__subtitle">{{ section.settings.subtitle }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="btn" style="margin-top:2rem;">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zengin metin",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Arka plan", "default": "#ffffff" },
+    { "type": "text", "id": "subtitle", "label": "Üst başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Sağlıklı yaşam burada başlar" },
+    { "type": "richtext", "id": "text", "label": "Metin", "default": "<p>Glutensiz yaşamı kolay ve keyifli hale getiriyoruz.</p>" },
+    { "type": "text", "id": "button_label", "label": "Buton metni" },
+    { "type": "url", "id": "button_link", "label": "Buton bağlantısı" }
+  ],
+  "presets": [{ "name": "Zengin metin" }]
+}
+{% endschema %}

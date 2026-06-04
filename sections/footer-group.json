@@ -1,0 +1,29 @@
+{
+  "type": "footer",
+  "name": "Alt bilgi grubu",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "links": {
+          "type": "menu",
+          "settings": {
+            "heading": "Hızlı bağlantılar",
+            "menu": "footer"
+          }
+        },
+        "corporate": {
+          "type": "menu",
+          "settings": {
+            "heading": "Kurumsal"
+          }
+        }
+      },
+      "block_order": ["links", "corporate"],
+      "settings": {
+        "about_text": "%100 glutensiz, sertifikalı ve güvenilir ürünler. Sağlıklı yaşamın lezzetli adresi."
+      }
+    }
+  },
+  "order": ["footer"]
+}

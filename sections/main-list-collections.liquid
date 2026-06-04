@@ -1,0 +1,34 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header"><h1>{{ section.settings.title }}</h1></div>
+    <ul class="product-grid" style="--grid-cols: 3;">
+      {%- for collection in collections -%}
+        <li>
+          <a href="{{ collection.url }}" class="product-card">
+            <div class="product-card__media">
+              {%- if collection.featured_image -%}
+                <img src="{{ collection.featured_image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">{{ collection.title }}</h3>
+              <span class="product-card__vendor">{{ collection.all_products_count }} ürün</span>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Koleksiyon listesi",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Tüm koleksiyonlar" }
+  ],
+  "enabled_on": { "templates": ["list-collections"] }
+}
+{% endschema %}

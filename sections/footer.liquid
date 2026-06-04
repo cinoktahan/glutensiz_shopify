@@ -1,0 +1,73 @@
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <div class="footer__heading">{{ shop.name }}</div>
+        {%- if section.settings.about_text != blank -%}
+          <p>{{ section.settings.about_text }}</p>
+        {%- endif -%}
+        <div class="footer__heading" style="margin-top:2rem;">{{ 'footer.follow_us' | t }}</div>
+        {% render 'social-icons' %}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <div class="footer__heading">{{ block.settings.heading }}</div>
+            {%- endif -%}
+            <ul class="footer__menu">
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      {{ 'footer.copyright' | t: year: 'now' | date: '%Y', name: shop.name }}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Alt bilgi",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "Hakkında metni",
+      "default": "%100 glutensiz, sertifikalı ve güvenilir ürünler. Sağlıklı yaşamın lezzetli adresi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menü sütunu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Başlık",
+          "default": "Hızlı bağlantılar"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menü",
+          "default": "footer"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "menu", "settings": { "heading": "Hızlı bağlantılar" } },
+      { "type": "menu", "settings": { "heading": "Kurumsal" } }
+    ]
+  }
+}
+{% endschema %}

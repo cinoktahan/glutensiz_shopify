@@ -1,0 +1,41 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header" style="margin-bottom:2.5rem;">
+      <h1>{{ 'general.search.search' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex; gap:1rem; max-width:50rem; margin:2rem auto 0;">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}">
+        <button type="submit" class="btn">{{ 'general.search.search' | t }}</button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="text-center" style="margin-bottom:2.5rem;">{{ 'general.search.results_with_count' | t: count: search.results_count }}</p>
+        <ul class="product-grid" style="--grid-cols: 4;">
+          {%- for item in search.results -%}
+            <li>
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a href="{{ item.url }}" class="article-card" style="display:block; padding:1.6rem;">
+                  <strong>{{ item.title }}</strong>
+                  <p style="font-size:1.4rem; opacity:0.8;">{{ item.content | strip_html | truncate: 100 }}</p>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="text-center">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Arama sonuçları",
+  "settings": [],
+  "enabled_on": { "templates": ["search"] }
+}
+{% endschema %}

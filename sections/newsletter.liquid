@@ -1,0 +1,38 @@
+<section class="section newsletter">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2>{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p>{{ section.settings.text }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', class: 'newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p style="width:100%;">{{ 'general.newsletter_form.confirmation' | t }}</p>
+      {%- else -%}
+        <label class="visually-hidden" for="NewsletterEmail">{{ 'general.newsletter_form.newsletter_email' | t }}</label>
+        <input
+          id="NewsletterEmail"
+          type="email"
+          name="contact[email]"
+          placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
+          required
+          autocomplete="email">
+        <button type="submit" class="btn btn--accent">{{ 'general.newsletter_form.submit' | t }}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bülten",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Glutensiz haberlerden ilk sen haberdar ol" },
+    { "type": "text", "id": "text", "label": "Metin", "default": "Yeni ürünler, tarifler ve özel indirimler için abone ol." }
+  ],
+  "presets": [{ "name": "Bülten" }]
+}
+{% endschema %}

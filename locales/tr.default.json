@@ -1,0 +1,96 @@
+{
+  "general": {
+    "meta": {
+      "tags": "\"{{ tags }}\" ile etiketlenmiş",
+      "page": "Sayfa {{ page }}"
+    },
+    "search": {
+      "search": "Ara",
+      "placeholder": "Ürün ara...",
+      "results_with_count": "{{ count }} sonuç bulundu",
+      "no_results": "\"{{ terms }}\" için sonuç bulunamadı.",
+      "results_for": "\"{{ terms }}\" için sonuçlar"
+    },
+    "pagination": {
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa {{ number }}"
+    },
+    "newsletter_form": {
+      "newsletter_email": "E-posta adresi",
+      "email_placeholder": "ornek@eposta.com",
+      "confirmation": "Teşekkürler! Aboneliğiniz alındı.",
+      "submit": "Abone ol"
+    },
+    "404": {
+      "title": "Sayfa bulunamadı",
+      "subtext": "Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.",
+      "link": "Alışverişe devam et"
+    },
+    "breadcrumbs": {
+      "home": "Ana sayfa"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "İçeriğe geç",
+    "refresh_page": "Bir seçim yapmak sayfanın tamamen yenilenmesine neden olur.",
+    "close": "Kapat",
+    "cart": "Sepet",
+    "menu": "Menü",
+    "search": "Ara"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Sepete ekle",
+      "sold_out": "Tükendi",
+      "unavailable": "Mevcut değil",
+      "on_sale": "İndirim",
+      "quantity": "Adet",
+      "description": "Ürün açıklaması",
+      "vendor": "Marka",
+      "view_full_details": "Tüm detayları gör",
+      "from_price_html": "{{ price }} başlangıç fiyatı"
+    },
+    "facets": {
+      "sort_by_label": "Sırala",
+      "filter_by_label": "Filtrele",
+      "clear": "Temizle",
+      "clear_all": "Tümünü temizle",
+      "product_count": "{{ count }} / {{ total }} ürün"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Sepetiniz",
+      "empty": "Sepetiniz boş",
+      "continue_shopping": "Alışverişe devam et",
+      "subtotal": "Ara toplam",
+      "taxes_and_shipping_at_checkout": "Vergiler ve kargo ödeme sayfasında hesaplanır",
+      "checkout": "Ödemeye geç",
+      "remove": "Kaldır",
+      "product": "Ürün",
+      "price": "Fiyat",
+      "quantity": "Adet",
+      "total": "Toplam",
+      "update": "Güncelle"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Devamını oku",
+      "posted_in": "Kategoriler",
+      "by_author": "Yazar: {{ author }}",
+      "comments": "{{ count }} yorum",
+      "back_to_blog": "Bloga dön"
+    }
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ name }}. Tüm hakları saklıdır.",
+    "follow_us": "Bizi takip edin"
+  },
+  "sections": {
+    "header": {
+      "announcement": "Tüm Türkiye'ye glutensiz kargo 🌾🚫"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "current": {
+    "color_primary": "#3f7a52",
+    "color_secondary": "#2c5238",
+    "color_accent": "#e0a83c",
+    "color_background": "#faf7f0",
+    "color_text": "#27331f",
+    "heading_font": "assistant_n6",
+    "heading_scale": 110,
+    "body_font": "assistant_n4",
+    "body_scale": 100,
+    "page_width": 1200,
+    "logo_width": 130,
+    "show_vendor": false
+  },
+  "presets": {
+    "Glutensiz": {
+      "color_primary": "#3f7a52",
+      "color_secondary": "#2c5238",
+      "color_accent": "#e0a83c",
+      "color_background": "#faf7f0",
+      "color_text": "#27331f"
+    }
+  }
+}

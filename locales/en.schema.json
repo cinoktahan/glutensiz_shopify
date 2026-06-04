@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "colors": {
+      "name": "Colors",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "accent": "Accent",
+      "background": "Background",
+      "text": "Text"
+    },
+    "typography": {
+      "name": "Typography",
+      "heading_font": "Heading font",
+      "heading_scale": "Heading scale",
+      "body_font": "Body font",
+      "body_scale": "Body scale"
+    },
+    "layout": {
+      "name": "Layout",
+      "page_width": "Page width"
+    },
+    "brand": {
+      "name": "Brand",
+      "logo": "Logo",
+      "logo_width": "Logo width",
+      "favicon": "Favicon",
+      "favicon_info": "Will be scaled to 32 x 32 px"
+    },
+    "social": {
+      "name": "Social media"
+    },
+    "cart": {
+      "name": "Cart & product",
+      "show_vendor": "Show vendor name"
+    }
+  }
+}

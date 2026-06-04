@@ -1,0 +1,54 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header">
+      {%- if section.settings.subtitle != blank -%}
+        <span class="section-header__subtitle">{{ section.settings.subtitle }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- assign collection = collections[section.settings.collection] -%}
+    <ul class="product-grid" style="--grid-cols: {{ section.settings.columns }};">
+      {%- if collection.products.size > 0 -%}
+        {%- for product in collection.products limit: section.settings.products_to_show -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.products_to_show) -%}
+          <li>
+            <div class="product-card">
+              <div class="product-card__media">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div class="product-card__info">
+                <h3 class="product-card__title">Örnek ürün</h3>
+                <div class="price"><span>{{ 9900 | money }}</span></div>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if section.settings.show_view_all and collection != blank -%}
+      <div class="text-center" style="margin-top:3.5rem;">
+        <a href="{{ collection.url }}" class="btn btn--secondary">Tümünü gör</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Öne çıkan koleksiyon",
+  "settings": [
+    { "type": "text", "id": "subtitle", "label": "Üst başlık", "default": "EN ÇOK SEVİLENLER" },
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Öne çıkan ürünler" },
+    { "type": "collection", "id": "collection", "label": "Koleksiyon" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Gösterilecek ürün sayısı", "default": 4 },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Sütun sayısı", "default": 4 },
+    { "type": "checkbox", "id": "show_view_all", "label": "“Tümünü gör” butonu", "default": true }
+  ],
+  "presets": [{ "name": "Öne çıkan koleksiyon" }]
+}
+{% endschema %}
